@@ -287,7 +287,8 @@ impl Rustyard {
                 }
                 // Many at once must not push the buttons out of the window.
                 col = col.push(if plans.len() > 3 {
-                    container(scrollable(list).width(FILL)).max_height(320)
+                    container(scrollable(container(list).padding(iced::Padding::ZERO.right(16))).width(FILL))
+                        .max_height(320)
                 } else {
                     container(list)
                 });

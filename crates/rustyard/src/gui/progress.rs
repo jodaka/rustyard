@@ -229,7 +229,6 @@ impl Rustyard {
             let words = text(r.step.words()).size(12).style(move |t: &Theme| text::Style {
                 color: Some(match tone {
                     Some(tone) => style::tone(t, tone),
-                    None if r.step == Step::Waiting => style::faint(t),
                     None => style::muted(t),
                 }),
             });
@@ -260,7 +259,10 @@ impl Rustyard {
             );
         }
         let list: Element<'_, Message> = if n > 5 {
-            container(scrollable(list).width(FILL)).max_height(340).into()
+            // Room on the right, so the scrollbar never covers the status words.
+            container(scrollable(container(list).padding(iced::Padding::ZERO.right(16))).width(FILL))
+                .max_height(340)
+                .into()
         } else {
             list.into()
         };
